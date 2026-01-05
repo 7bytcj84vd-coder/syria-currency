@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>محول الليرة السورية القديمة والجديدة</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    padding: 20px;
+}
+
+.container {
+    max-width: 400px;
+    margin: auto;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.box {
+    background: #e8e8e8;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.box.green {
+    background: #7cb342;
+    color: #fff;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.result {
+    background: #fff;
+    color: #000;
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.toggle input {
+    margin-left: 10px;
+    transform: scale(1.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>محول الليرة السورية</h2>
+
+    <div class="box">
+        <label>أدخل المبلغ القديم (ل.س)</label>
+        <input type="number" id="oldAmount" value="450000">
+
+        <label>المبلغ الآن (ل.س جديد)</label>
+        <input type="number" id="newAmount" class="result" readonly>
+    </div>
+
+    <div class="box green">
+        <div class="toggle">
+            <label>المبلغ المدفوع بالعملة الجديدة</label>
+            <input type="checkbox" id="payNew" checked>
+        </div>
+
+        <label>المبلغ المدفوع</label>
+        <input type="number" id="paidAmount" value="5000">
+
+        <label>المبلغ المطلوب</label>
+        <input type="number" id="requiredAmount" class="result" readonly>
+
+        <label>المبلغ الراجع (قديم)</label>
+        <input type="number" id="changeOld" class="result" readonly>
+
+        <label>المبلغ الراجع (جديد)</label>
+        <input type="number" id="changeNew" class="result" readonly>
+    </div>
+</div>
+
+<script>
+const RATE = 100;
+
+function calculate() {
+    let oldAmount = Number(oldAmountInput.value);
+    let newAmount = oldAmount / RATE;
+
+    newAmountInput.value = newAmount;
+
+    let paid = Number(paidAmountInput.value);
+    let required = newAmount;
+    requiredAmountInput.value = required;
+
+    let changeNew = paid - required;
+    let changeOld = changeNew * RATE;
+
+    changeNewInput.value = changeNew >= 0 ? changeNew : 0;
+    changeOldInput.value = changeOld >= 0 ? changeOld : 0;
+}
+
+const oldAmountInput = document.getElementById("oldAmount");
+const newAmountInput = document.getElementById("newAmount");
+const paidAmountInput = document.getElementById("paidAmount");
+const requiredAmountInput = document.getElementById("requiredAmount");
+const changeOldInput = document.getElementById("changeOld");
+const changeNewInput = document.getElementById("changeNew");
+
+oldAmountInput.addEventListener("input", calculate);
+paidAmountInput.addEventListener("input", calculate);
+
+calculate();
+</script>
+
+</body>
+</html>
